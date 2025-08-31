@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Typo Fighters — Videogioco in p5.js</title>
+  <meta name="description" content="Un videogioco che esplora la relazione tra lettera, suono e interazione.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Typo Fighters — Videogioco in p5.js">
+  <meta property="og:description" content="Un videogioco che esplora la relazione tra lettera, suono e interazione.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://daboleffe.github.io/typo-fighter">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Daboleffe/typo-fighter/refs/heads/main/preview.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Typo Fighters — Videogioco in p5.js">
+  <meta name="twitter:description" content="Un videogioco che esplora la relazione tra lettera, suono e interazione.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Daboleffe/typo-fighter/refs/heads/main/preview.png">
+
+  <!-- Librerie p5.js -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/p5.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.8/lib/addons/p5.sound.min.js"></script>
+
+  <!-- CSS -->
+  <link rel="stylesheet" type="text/css" href="style.css">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #121212;
+      overflow: hidden;
+    }
+    main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+    }
+    #gameContainer {
+      position: relative;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1 class="sr-only">Typo Fighters — Videogioco in p5.js</h1>
+    <div id="gameContainer"></div>
+  </main>
+  <script src="sketch.js"></script>
+</body>
+</html>

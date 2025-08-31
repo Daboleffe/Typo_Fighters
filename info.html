@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Favicon -->
+  <link rel="icon" href="https://daboleffe.github.io/typo-fighters/preview.png">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="info.css?v=2">
+
+  <!-- Markdown-it -->
+  <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
+</head>
+<body>
+  <div id="content" style="max-width:900px; margin:auto; padding:20px;">
+    <!-- Il nome autore rimane alla fine -->
+    <p id="author">Progetto di Riccardo Byku</p>
+  </div>
+
+  <div class="back-link" style="text-align:center; margin-top:18px;">
+    <a href="index.html">🔙 Torna al gioco</a>
+  </div>
+
+  <script>
+    const md = window.markdownit();
+    fetch('relazione.md')
+      .then(res => res.text())
+      .then(mdText => {
+        const html = md.render(mdText);
+
+        // Creiamo un div temporaneo e inseriamo l'HTML del Markdown
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = html;
+
+        const contentDiv = document.getElementById('content');
+        const author = document.getElementById('author');
+
+        // Inseriamo tutto il contenuto del Markdown prima del nome autore
+        contentDiv.insertBefore(tempDiv, author);
+      })
+      .catch(err => {
+        console.error(err);
+        const contentDiv = document.getElementById('content');
+        const author = document.getElementById('author');
+        const errorP = document.createElement('p');
+        errorP.textContent = "Errore nel caricamento della relazione.";
+        contentDiv.insertBefore(errorP, author);
+      });
+  </script>
+</body>
+</html>
